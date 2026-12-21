@@ -5,7 +5,6 @@ import net.kikkirej.alexandria.initiator.filesystem.config.FileSystemInitConfig
 import net.kikkirej.alexandria.initiator.filesystem.config.FilesystemSourceConfig
 import net.kikkirej.alexandria.initiator.filesystem.config.GeneralProperties
 import net.kikkirej.alexandria.initiator.filesystem.exception.WrongSourceException
-import org.apache.commons.io.FileUtils
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.scheduling.annotation.Scheduled
@@ -123,7 +122,7 @@ class CopyUtil(@Autowired val generalProperties: GeneralProperties){
         val destinationPath :String = generalProperties.sharedfolder + File.separator + id;
         val destination = File(destinationPath)
         //destination.mkdirs()
-        FileUtils.copyDirectory(source, destination)
+        source.copyRecursively(destination, overwrite = true)
     }
 
 }

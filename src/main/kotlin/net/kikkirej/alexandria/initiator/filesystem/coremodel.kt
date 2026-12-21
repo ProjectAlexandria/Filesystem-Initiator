@@ -3,7 +3,7 @@ package net.kikkirej.alexandria.initiator.filesystem
 import java.sql.Date
 import java.sql.Timestamp
 import java.util.*
-import javax.persistence.*
+import jakarta.persistence.*
 
 @Entity(name = "source")
 class Source(@Id var id: Long,
